@@ -1,6 +1,7 @@
 export interface AIResponse {
   answer: string;
-  relatedSection: "me" | "projects" | "skills" | "contact" | "resume" | null;
+  relatedSection:
+    "me" | "projects" | "research" | "skills" | "contact" | "resume" | null;
 }
 
 export interface AIProvider {

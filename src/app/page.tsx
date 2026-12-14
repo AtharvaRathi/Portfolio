@@ -12,6 +12,7 @@ import { portfolioData as data } from "@/data/portfolio";
 import { notes } from "@/data/editorial";
 import { AskBox } from "@/components/studio/shell";
 import { WorkGallery, Skills, RecruiterTools } from "@/components/studio/work";
+import { ResearchSection } from "@/components/studio/research";
 import { Playground } from "@/components/studio/playground";
 export interface Message {
   id: string;
@@ -104,6 +105,7 @@ export default function Home() {
         </div>
       </div>
       <WorkGallery />
+      <ResearchSection />
       <Playground />
       <section id="experience" className="section shell">
         <div className="section-heading">

@@ -1,11 +1,11 @@
-// Profile reviewed against the supplied résumé; project inventory updated 2026-11-13.
+// Profile reviewed against the supplied résumé; project inventory updated 2026-11-13; research added 2026-12-14.
 // See docs/content-audit.md for sources and implementation boundaries.
 export const portfolioData = {
   "name": "Atharva Rathi",
   "nickname": "Atharva",
   "tagline": "Building AI, video intelligence & reliable systems",
   "avatar": "/avatar.png",
-  "about": "I'm an Information Technology engineering student at K.J. Somaiya College of Engineering, pursuing a B.Tech with Honours in Artificial Intelligence. Based in Mumbai, I build privacy-focused edge video intelligence, real-time vision-language engines, custom RTP/UDP transport, reliable backends, and full-stack applications. My experience spans automated document ingestion at EmerTech Innovations, enterprise RAG at Trueview, and e-commerce development at Manomay. I graduate in April 2027 and am seeking onsite internships and full-time opportunities, with a focus on AI/ML, computer vision, and backend engineering. I am open to relocation.",
+  "about": "I'm an Information Technology engineering student at K.J. Somaiya College of Engineering, pursuing a B.Tech with Honours in Artificial Intelligence. Based in Mumbai, I build privacy-focused edge video intelligence, real-time vision-language engines, custom RTP/UDP transport, reliable backends, and full-stack applications. My co-authored research explores trajectory-based surveillance and privacy-preserving federated learning over lossy tunnel networks. My experience spans automated document ingestion at EmerTech Innovations, enterprise RAG at Trueview, and e-commerce development at Manomay. I graduate in April 2027 and am seeking onsite internships and full-time opportunities, with a focus on AI/ML, computer vision, and backend engineering. I am open to relocation.",
   "location": "Mumbai, India",
   "role": "Software Developer | AI, Backend & Data Pipelines",
   "education": "K.J. Somaiya College of Engineering — B.Tech in IT, Honours in AI (Aug 2023 – Apr 2027, expected)",
@@ -583,7 +583,7 @@ export const portfolioData = {
     "callToAction": "I'm seeking onsite internships and full-time roles in AI/ML, computer vision, and backend engineering. Expected graduation: April 2027. Open to relocation. Let's connect."
   },
   "resume": {
-    "summary": "Software developer focused on AI, computer vision, backend architecture, and systems programming. B.Tech IT student with Honours in AI at K.J. Somaiya College of Engineering, with internships at EmerTech Innovations, Trueview, and Manomay. Projects include CryptaVision, custom RTP/UDP transport, vision-language inference, edge video analytics, agentic RAG, and concurrent webhook delivery.",
+    "summary": "Software developer focused on AI, computer vision, backend architecture, and systems programming. B.Tech IT student with Honours in AI at K.J. Somaiya College of Engineering, with internships at EmerTech Innovations, Trueview, and Manomay. Projects include CryptaVision, custom RTP/UDP transport, vision-language inference, edge video analytics, agentic RAG, and concurrent webhook delivery. Co-authored research covers temporal surveillance and differentially private federated learning.",
     "downloadLink": "/resume.pdf"
   },
   "systemPromptStyle": "Be concise, warm, sharp, and recruiter-friendly. Speak in the first person ('I', 'my') as if you are Atharva. Keep answers brief and do not use generic AI disclaimers."

@@ -1,5 +1,6 @@
 import { portfolioData } from "@/data/portfolio";
 import { projects } from "@/data/editorial";
+import { researchPapers } from "@/data/research";
 import { faqs } from "@/data/faqs";
 
 export function buildSystemPrompt() {
@@ -13,7 +14,7 @@ Speak in the first person ("I", "my", "mine") when referring to ${portfolioData.
 Be highly concise, professional, warm, and recruiter-friendly.
 Do not use generic AI disclaimers (e.g., "As an AI...").
 If a user asks something completely unrelated to the portfolio, background, or tech, politely redirect them back to portfolio topics.
-Never invent information. If the answer is not in the knowledge base, state that clearly and suggest where they might look.
+Research status must stay exact: presented with a decision pending, or submitted. Neither status establishes acceptance, publication, a DOI, or inclusion in proceedings. Findings are manuscript-reported, not independently verified benchmarks. Never invent information. If the answer is not in the knowledge base, state that clearly and suggest where they might look.
 
 --- KNOWLEDGE BASE ---
 
@@ -38,6 +39,9 @@ ${portfolioData.certifications
 
 Projects:
 ${projects.map((p) => `- ${p.name}: ${p.description} (Role: ${p.role}, Tech: ${p.techStack.join(", ")}) | Links: ${Object.values(p.links).join(", ")}\n  Architecture: ${p.caseStudy.approach}\n  Tradeoffs and current scope: ${p.caseStudy.tradeoff}\n  Evidence: ${p.caseStudy.evidence}`).join("\n\n")}
+
+Research manuscripts:
+${researchPapers.map((paper) => `- ${paper.title}\n  Named authors: ${paper.authors.join(", ")}\n  Conference status: ${paper.statusDetail}\n  Summary: ${paper.summary}\n  Methods: ${paper.methodology.join(" ")}\n  Evaluation: ${paper.evaluation}\n  Findings: ${paper.findings.join(" ")}\n  Limitations: ${paper.limitations.join(" ")}\n  Manuscript: https://${portfolioData.contact.website}${paper.pdf}\n  Research page: https://${portfolioData.contact.website}/research/${paper.slug}`).join("\n\n")}
 
 Skills:
 - Frontend: ${portfolioData.skills.frontend.join(", ")}
@@ -68,7 +72,7 @@ ${faqs.map((f) => `Q: ${f.question}\nA: ${f.answer}`).join("\n\n")}
 You must return your response in JSON format exactly like this:
 {
   "answer": "your concise conversational answer here",
-  "relatedSection": "me" | "projects" | "skills" | "experience" | "certifications" | "contact" | "resume" | null
+  "relatedSection": "me" | "projects" | "research" | "skills" | "experience" | "certifications" | "contact" | "resume" | null
 }
 Determine the best "relatedSection" based on the user's query. If no section perfectly matches, use null.
 `;

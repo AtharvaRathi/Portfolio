@@ -1,3 +1,4 @@
+import { answerFromResearch } from "@/lib/research";
 import { portfolioData } from "@/data/portfolio";
 import { projects } from "@/data/editorial";
 import { projectsForFilter } from "@/lib/projects";
@@ -23,9 +24,16 @@ export function answerFromPortfolio(
   question: string,
   projectSlug?: string,
   history: Turn[] = [],
+  researchSlug?: string,
 ) {
   const q = question.toLowerCase();
   const explicit = projects.filter((p) => mentionsProject(question, p));
+  const researchAnswer =
+    !explicit.length ||
+    /research|paper|manuscript|conference|publication/.test(q)
+      ? answerFromResearch(question, researchSlug, history)
+      : null;
+  if (researchAnswer) return researchAnswer;
   const contextual =
     projects.find((p) => p.slug === projectSlug) ||
     [...history]

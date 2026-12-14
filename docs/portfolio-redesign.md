@@ -7,6 +7,7 @@ Implemented November 2026 in the existing Next.js / GitHub / Vercel application.
 - AI-led landing page with suggested prompts and a persistent conversational assistant.
 - Direct navigation for visitors who want to browse; project-specific AI entry points.
 - Fourteen project pages with architecture flows, tradeoffs, source links, and evaluation questions.
+- Two co-authored research manuscript pages with distinct conference statuses, reported results, limitations, and downloadable source PDFs.
 - Five engineering notes based on documented implementations. No new benchmark results or personal contribution stories are asserted.
 - Three free browser demos: webhook delivery/recovery, keyword retrieval with source inspection, and curated safer-code examples. These are educational simulations, not hosted versions of the repositories.
 - Filterable project gallery and technology-to-project evidence explorer.
@@ -18,6 +19,8 @@ Implemented November 2026 in the existing Next.js / GitHub / Vercel application.
 ## Code map
 
 - `src/data/portfolio.ts`: factual profile, project inventory, contacts.
+- `src/data/research.ts`: manuscript records, named authors, status, evaluation scope, and reported results.
+- `src/lib/research.ts`: deterministic research answers with status and conversation context.
 - `src/data/editorial.ts`: slugs, project narratives, architecture flows, notes.
 - `src/components/studio/shell.tsx`: navigation, global assistant, prompt controls, footer.
 - `src/components/studio/work.tsx`: project filtering, skills evidence, recruiter tools.
@@ -62,3 +65,11 @@ CryptaVision and the Custom RTP/UDP Video Streaming Server & Packet Analyzer are
 Project slugs now live alongside their factual records rather than in a positional array. AI selections use categories and stable identifiers; named references recognize common RTP/UDP spelling variants and preserve conversational follow-up context. The new Systems & networking filter provides a direct route into native video and transport work. All 14 projects remain accessible through All and the expanded selection.
 
 The two new notes are `separating-monitoring-from-evidence` and `a-jitter-buffer-needs-a-bound`. CryptaVision is presented as a working semantic-monitoring prototype with unfinished forensic reconstruction; the RTP project is presented as binary transport with simulated media timing. Neither receives an unsupported security, playback, or target-device claim.
+
+## December 14, 2026 research update
+
+Research is separate from engineering notes and implementation case studies. The homepage/navigation, research detail pages, linked surveillance project, skill evidence, recruiter matching, FAQs, sitemap, and AI prompt use the shared research records. The assistant accepts an optional `research` slug in addition to project context; opening a different topic explicitly clears the previous context. Local-mode tests check that presentation and submission are not converted to acceptance or publication.
+
+The source PDFs are retained unmodified under `public/research/`. Named authors exclude the unfilled Rockburst sixth-author placeholder, as requested. Publication identifiers and dates are omitted because no such metadata is confirmed.
+
+Verification for the research update: production build and core/HTTP checks passed; both static pages and both exact PDF downloads returned successfully; unknown research slugs return 404. Browser checks covered 320px, 768px, and 1440px widths; paper tables scroll within their container without page-level overflow. Both statuses, five named Rockburst authors, paper-specific methods/results/status follow-ups, light/dark display, the surveillance project cross-link, and research evidence in the recruiter tool were verified. The local browser run used `AI_PROVIDER=local`; live Gemini generation was not exercised.

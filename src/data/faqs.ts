@@ -1,3 +1,4 @@
+import { researchPapers } from "./research";
 import { portfolioData } from "./portfolio";
 
 // Derive repeated facts from the same source used by the widgets and AI prompt.
@@ -23,6 +24,12 @@ export const faqs = [
     question: "What are your main projects?",
     answer:
       "My projects include CryptaVision, a custom RTP/UDP streaming server and packet analyzer, SemanticEdge, VStream, a fault-tolerant webhook dispatch engine, adaptive corrective and self-reflective RAG, restricted-zone monitoring, and ContextShield.",
+  },
+  {
+    question: "What research have you presented or submitted?",
+    answer: researchPapers
+      .map((paper) => `${paper.title} — ${paper.statusDetail}`)
+      .join("\n\n"),
   },
   {
     question: "How can I contact you?",

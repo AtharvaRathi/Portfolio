@@ -14,7 +14,7 @@ import { ThemeToggle } from "@/components/ui/theme-toggle";
 import { playClickSound } from "@/utils/sounds";
 import type { Source, Turn } from "@/lib/assistant";
 const ChatContext = createContext<
-  (question?: string, project?: string) => void
+  (question?: string, project?: string, research?: string) => void
 >(() => {});
 export const useAssistant = () => useContext(ChatContext);
 type ChatTurn = Turn & { sources?: Source[]; mode?: string };
@@ -28,6 +28,7 @@ export function StudioShell({ children }: { children: React.ReactNode }) {
   const [loading, setLoading] = useState(false);
   const [input, setInput] = useState("");
   const [project, setProject] = useState<string>();
+  const [research, setResearch] = useState<string>();
   const [menu, setMenu] = useState(false);
   const [sound, setSound] = useState(false);
   useEffect(() => {
@@ -39,7 +40,7 @@ export function StudioShell({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     bottom.current?.scrollIntoView({ block: "end" });
   }, [messages, loading]);
-  const ask = async (question: string, activeProject = project) => {
+  const ask = async (question: string, context = { project, research }) => {
     if (!question.trim() || busy.current) return;
     busy.current = true;
     setLoading(true);
@@ -59,7 +60,8 @@ export function StudioShell({ children }: { children: React.ReactNode }) {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           question,
-          project: activeProject,
+          project: context.project,
+          research: context.research,
           history: previous.slice(-8),
         }),
         signal: controller.current.signal,
@@ -94,11 +96,12 @@ export function StudioShell({ children }: { children: React.ReactNode }) {
       setLoading(false);
     }
   };
-  const open = (question?: string, slug?: string) => {
+  const open = (question?: string, slug?: string, paperSlug?: string) => {
     playClickSound();
     setProject(slug);
+    setResearch(paperSlug);
     dialog.current?.showModal();
-    if (question) void ask(question, slug);
+    if (question) void ask(question, { project: slug, research: paperSlug });
   };
   return (
     <ChatContext.Provider value={open}>
@@ -121,6 +124,7 @@ export function StudioShell({ children }: { children: React.ReactNode }) {
             onClick={() => setMenu(false)}
           >
             <Link href="/#work">Work</Link>
+            <Link href="/#research">Research</Link>
             <Link href="/#playground">Playground</Link>
             <Link href="/#notes">Notes</Link>
             <Link href="/#recruiters">For recruiters</Link>
@@ -308,17 +312,22 @@ export function StudioShell({ children }: { children: React.ReactNode }) {
 export function AskButton({
   question,
   project,
+  research,
   children,
   className = "secondary",
 }: {
   question?: string;
   project?: string;
+  research?: string;
   children: React.ReactNode;
   className?: string;
 }) {
   const open = useAssistant();
   return (
-    <button className={className} onClick={() => open(question, project)}>
+    <button
+      className={className}
+      onClick={() => open(question, project, research)}
+    >
       {children}
     </button>
   );

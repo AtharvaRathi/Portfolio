@@ -148,3 +148,98 @@ assert.match(prompt, /zero-knowledge proofs/);
 console.log(
   "New project discovery, categories, aliases, scope, conversation, and model-context checks passed.",
 );
+
+// Conference presentation/submission must never silently become publication.
+const { researchPapers } = require("../src/data/research.ts");
+assert.equal(researchPapers.length, 2);
+assert.equal(
+  new Set(researchPapers.map((p) => p.slug)).size,
+  researchPapers.length,
+);
+assert.equal(
+  researchPapers.find((p) => p.conference === "ICSCSD 2026").status,
+  "Presented · decision pending",
+);
+assert.equal(
+  researchPapers.find((p) => p.conference === "IConSIP 2027").status,
+  "Submitted",
+);
+for (const paper of researchPapers) {
+  assert.ok(!paper.authors.some((author) => /sixth|placeholder/i.test(author)));
+  assert.ok(
+    fs
+      .readFileSync(path.resolve(__dirname, "../public", paper.pdf.slice(1)))
+      .subarray(0, 4)
+      .equals(Buffer.from("%PDF")),
+  );
+  assert.ok(
+    paper.results.rows.every(
+      (row) => row.length === paper.results.columns.length,
+    ),
+  );
+  if (paper.relatedProject)
+    assert.ok(
+      projects.some((project) => project.slug === paper.relatedProject),
+    );
+}
+assert.match(
+  answerFromPortfolio("Was the ICSCSD 2026 paper accepted?").answer,
+  /acceptance decision is pending/,
+);
+assert.match(
+  answerFromPortfolio("Is the IConSIP 2027 paper published?").answer,
+  /Acceptance and publication are not confirmed/,
+);
+assert.match(
+  answerFromPortfolio("What are your research papers?").answer,
+  /ICSCSD 2026/,
+);
+assert.match(
+  answerFromPortfolio("What are your research papers?").answer,
+  /IConSIP 2027/,
+);
+assert.match(
+  answerFromPortfolio(
+    "What are its results?",
+    undefined,
+    [],
+    "rockburst-federated-learning",
+  ).answer,
+  /0.797/,
+);
+assert.match(
+  answerFromPortfolio(
+    "What are its limitations?",
+    undefined,
+    [],
+    "rockburst-federated-learning",
+  ).answer,
+  /synthetic/,
+);
+assert.match(
+  answerFromPortfolio("Who are the authors of Rockburst?").answer,
+  /Hriday Shah/,
+);
+const researchThenProject = [
+  { role: "user", content: "Tell me about Rockburst" },
+  {
+    role: "user",
+    content: "Explain VStream — Vision-Language Inference Engine",
+  },
+];
+assert.match(
+  answerFromPortfolio("What are its tradeoffs?", "vstream", researchThenProject)
+    .answer,
+  /fresh descriptions/,
+);
+assert.match(
+  answerFromPortfolio("What are its methods?", undefined, [
+    { role: "user", content: "Tell me about Rockburst" },
+  ]).answer,
+  /ns-3/,
+);
+assert.match(buildSystemPrompt(), /Presented at ICSCSD 2026/);
+assert.match(buildSystemPrompt(), /Submitted to IConSIP 2027/);
+console.log(
+  "Research status, manuscript assets, attribution, results scope, and conversation context checks passed.",
+);

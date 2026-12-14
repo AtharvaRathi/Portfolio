@@ -3,6 +3,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight, ArrowUpRight, Sparkles } from "lucide-react";
+import { researchPapers } from "@/data/research";
 import { projects, notes } from "@/data/editorial";
 import { AskButton } from "@/components/studio/shell";
 export function generateStaticParams() {
@@ -175,6 +176,17 @@ export default function Project({ params }: { params: { slug: string } }) {
               ))}
             </section>
           )}
+          {researchPapers
+            .filter((paper) => paper.relatedProject === p.slug)
+            .map((paper) => (
+              <Link
+                className="related-note"
+                href={`/research/${paper.slug}`}
+                key={paper.slug}
+              >
+                Related research: {paper.shortTitle} · {paper.status}
+              </Link>
+            ))}
           {related.map((n) => (
             <Link
               className="related-note"

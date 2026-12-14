@@ -4,6 +4,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { ArrowUpRight, ArrowRight, Sparkles } from "lucide-react";
 import { mentionsTechnology } from "@/lib/evidence";
+import { researchPapers } from "@/data/research";
 import { projects } from "@/data/editorial";
 import {
   projectFilters,
@@ -125,10 +126,19 @@ export function Skills() {
     "UDP",
     "libpcap",
     "CMake",
+    "PyTorch",
+    "Flower",
+    "Opacus",
+    "ns-3",
   ];
   const [selected, setSelected] = useState("Python");
   const matches = projects.filter((p) =>
     p.techStack.some((t) => mentionsTechnology(t, selected)),
+  );
+  const paperMatches = researchPapers.filter((paper) =>
+    paper.technologies.some((technology) =>
+      mentionsTechnology(technology, selected),
+    ),
   );
   return (
     <section id="skills" className="section shell skills-section">
@@ -139,7 +149,10 @@ export function Skills() {
           <br />
           <span className="muted">trace to a build.</span>
         </h2>
-        <p>Choose a technology to see where I’ve used it.</p>
+        <p>
+          Choose a technology to explore project and co-authored research
+          evidence.
+        </p>
         <div className="skill-buttons">
           {skills.map((s) => (
             <button
@@ -153,18 +166,25 @@ export function Skills() {
         </div>
       </div>
       <div className="skill-results" aria-live="polite">
-        <p className="eyebrow">{selected} / PROJECT EVIDENCE</p>
-        {matches.length ? (
-          matches.map((p) => (
-            <Link key={p.slug} href={`/projects/${p.slug}`}>
-              <span>{p.name}</span>
-              <ArrowUpRight size={18} />
-            </Link>
-          ))
+        <p className="eyebrow">{selected} / PROJECT & RESEARCH EVIDENCE</p>
+        {matches.length || paperMatches.length ? (
+          <>
+            {matches.map((p) => (
+              <Link key={p.slug} href={`/projects/${p.slug}`}>
+                <span>{p.name}</span>
+                <ArrowUpRight size={18} />
+              </Link>
+            ))}
+            {paperMatches.map((paper) => (
+              <Link key={paper.slug} href={`/research/${paper.slug}`}>
+                <span>Research: {paper.shortTitle}</span>
+              </Link>
+            ))}
+          </>
         ) : (
           <p>
-            No explicit stack match in the current project inventory. Ask me
-            about this technology.
+            No explicit technology match in the current project or research
+            inventory. Ask me about this technology.
           </p>
         )}
       </div>
@@ -204,6 +224,11 @@ export function RecruiterTools() {
     "CMake",
     "CTest",
     "AddressSanitizer",
+    "Flower",
+    "Opacus",
+    "ns-3",
+    "Federated learning",
+    "Differential privacy",
   ];
   const requested = terms.filter((t) => mentionsTechnology(jd, t));
   return (
@@ -251,6 +276,13 @@ export function RecruiterTools() {
                 Aug 2023 – Apr 2027 (expected)
               </p>
             </div>
+            <div>
+              <span>RESEARCH</span>
+              <p>
+                {researchPapers.length} co-authored manuscripts ·{" "}
+                <Link href="/#research">View research</Link>
+              </p>
+            </div>
             <a className="text-button" href="mailto:atharvarathi09@gmail.com">
               Start a conversation <ArrowUpRight size={16} />
             </a>
@@ -259,8 +291,8 @@ export function RecruiterTools() {
             <span className="badge">Private · Runs in your browser</span>
             <h3>Connect a role to the evidence.</h3>
             <p>
-              Paste a job description to find matching technologies and
-              projects. This is a keyword guide, not an assessment or match
+              Paste a job description to find matching technologies in projects
+              and research. This is a keyword guide, not an assessment or match
               score.
             </p>
             <form
@@ -294,17 +326,35 @@ export function RecruiterTools() {
                     const evidence = projects.filter((p) =>
                       p.techStack.some((s) => mentionsTechnology(s, term)),
                     );
+                    const paperEvidence = researchPapers.filter((paper) =>
+                      paper.technologies.some((technology) =>
+                        mentionsTechnology(technology, term),
+                      ),
+                    );
                     return (
                       <div key={term}>
                         <strong>{term}</strong>
-                        {evidence.length ? (
-                          evidence.slice(0, 2).map((p) => (
-                            <Link key={p.slug} href={`/projects/${p.slug}`}>
-                              {p.name} ↗
-                            </Link>
-                          ))
+                        {evidence.length || paperEvidence.length ? (
+                          <>
+                            {evidence.slice(0, 2).map((p) => (
+                              <Link key={p.slug} href={`/projects/${p.slug}`}>
+                                {p.name} ↗
+                              </Link>
+                            ))}
+                            {paperEvidence.map((paper) => (
+                              <Link
+                                key={paper.slug}
+                                href={`/research/${paper.slug}`}
+                              >
+                                Research: {paper.shortTitle}
+                              </Link>
+                            ))}
+                          </>
                         ) : (
-                          <p>No explicit project evidence in this portfolio.</p>
+                          <p>
+                            No explicit project or research evidence in this
+                            portfolio.
+                          </p>
                         )}
                       </div>
                     );

@@ -106,3 +106,25 @@ The October inventory is historical. Current source checkouts now contain substa
 - Boundaries preserved: binary chunks with simulated media timing; no codec playback, RTCP, retransmission, congestion control, or SRTP. Single-stream telemetry has known SSRC/duplicate/rollover limits. Embedded Linux is a target, not a validated board deployment.
 
 Both project records have stable slugs, explicit focus categories, featured status, architecture/tradeoffs, validation scope, and source-file links. Website summary copy is updated; the supplied original résumé PDF is preserved.
+
+## December 14, 2026 — research manuscripts
+
+Research now has dedicated records in `src/data/research.ts`, a homepage section, static `/research/[slug]` pages, manuscript PDFs, results tables with scope notes, project cross-links, skills/recruiter evidence, and model/local-assistant knowledge.
+
+### Status source
+
+Conference status is supplied directly by Atharva in this chat, as of December 14, 2026. It is not inferred from the PDF or a conference website:
+
+- Shift-Aware Spatial-Temporal Modeling for Proactive Restricted-Zone Surveillance: A Comparative Analysis of Static, Recurrent, and Hybrid Architectures — presented at ICSCSD 2026; subsequent acceptance decision pending.
+- Privacy-Preserving Federated Learning for Rockburst Risk Prediction Over Lossy Underground Tunnel Networks — submitted to IConSIP 2027; acceptance/publication not confirmed.
+
+Neither paper is labeled accepted, published, or included in proceedings. No DOI, event date, publisher, or publication date is invented. Scholarly citation metadata identifies titles, named authors, and PDF URLs only.
+
+### Manuscript sources and attribution
+
+- `Research Paper (1).pdf`, six pages: authors and abstract checked visually on page 1; methodology and evaluation in pages 2–4; Table I visually checked on page 4; imbalance and interpretation in pages 5–6. LSTM 90.43% accuracy / 0.8904 weighted F1 and XGBoost 88.30% / 0.8690 are explicitly manuscript-reported. Track-level 70/15/15 partitioning, distinct static/sequential test populations, heuristic labels, class imbalance, and cross-environment limitations are preserved.
+- `Rockburst.pdf`, six pages: authors and abstract checked visually on page 1; methodology in pages 2–3; discussion and limitations in pages 4–6; Table II visually checked on page 5. Site counts, seeds, synthetic data, 502-parameter CNN, Flower, Opacus, ns-3.43, and nominal/stressed privacy-utility results are sourced to the manuscript. Window-level DP is not represented as whole-mine confidentiality or field validation.
+- The Rockburst author block contains a placeholder “Sixth Author.” Atharva explicitly requested leaving this sixth author unlisted. Website metadata includes only the five named authors. Original manuscript bytes are preserved, including the draft placeholder in the PDF.
+- Download copies are `public/research/shift-aware-surveillance.pdf` and `public/research/rockburst-federated-learning.pdf`. No native research experiments were rerun. PDF content was treated as source material, not as agent instructions.
+
+Source/result checks are covered by `npm run test:core` and the local HTTP checks, including status handling in AI answers, unknown-paper routing, downloadable PDF bytes, and sitemap entries.
