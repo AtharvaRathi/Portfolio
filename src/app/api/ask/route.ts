@@ -6,7 +6,6 @@ import { researchPapers } from "@/data/research";
 import { projects } from "@/data/editorial";
 
 export const maxDuration = 30;
-export const preferredRegion = ["bom1"];
 
 // A bounded per-instance guard; the provider's project quota remains the global limit.
 const requests = new Map<string, { count: number; until: number }>();
@@ -85,7 +84,8 @@ export async function POST(req: Request) {
     } catch (error) {
       const status = (error as { status?: number } | null)?.status;
       console.warn("Portfolio AI: Gemini request failed", { status, name: error instanceof Error ? error.name : undefined });
-      const reason = status === 429 ? "provider_quota"
+      const reason = status === 402 ? "provider_billing"
+        : status === 429 ? "provider_quota"
         : status === 400 || status === 401 || status === 403 || status === 404
           ? "provider_rejected"
           : error instanceof Error && (error.name === "TimeoutError" || error.name === "AbortError") ? "provider_timeout"
