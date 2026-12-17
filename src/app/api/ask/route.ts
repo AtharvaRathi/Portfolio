@@ -5,6 +5,8 @@ import { answerFromPortfolio, Turn } from "@/lib/assistant";
 import { researchPapers } from "@/data/research";
 import { projects } from "@/data/editorial";
 
+export const maxDuration = 30;
+
 // A bounded per-instance guard; the provider's project quota remains the global limit.
 const requests = new Map<string, { count: number; until: number }>();
 export async function POST(req: Request) {
@@ -58,13 +60,15 @@ export async function POST(req: Request) {
     const entry = requests.get(key) || { count: 0, until: now + 60000 };
     entry.count++;
     if (requests.size < 1000 || requests.has(key)) requests.set(key, entry);
-    // Explicit local mode supports offline development and zero model usage.
-    if (
-      process.env.AI_PROVIDER === "local" ||
-      !process.env.GEMINI_API_KEY ||
-      entry.count > 6
-    )
-      return NextResponse.json({ ...fallback, mode: "knowledge" });
+    const knowledge = (reason: string) =>
+      NextResponse.json({ ...fallback, mode: "knowledge", reason });
+    if (process.env.AI_PROVIDER?.trim().toLowerCase() === "local")
+      return knowledge("local_mode");
+    if (!process.env.GEMINI_API_KEY?.trim()) {
+      console.warn("Portfolio AI: missing Gemini configuration");
+      return knowledge("not_configured");
+    }
+    if (entry.count > 6) return knowledge("rate_limited");
     try {
       const context =
         buildSystemPrompt() +
@@ -77,8 +81,14 @@ export async function POST(req: Request) {
         sources: fallback.sources,
         mode: "ai",
       });
-    } catch {
-      return NextResponse.json({ ...fallback, mode: "knowledge" });
+    } catch (error) {
+      const status = (error as { status?: number } | null)?.status;
+      console.warn("Portfolio AI: Gemini request failed", { status });
+      const reason = status === 429 ? "provider_quota"
+        : status === 400 || status === 401 || status === 403 || status === 404
+          ? "provider_rejected"
+          : "provider_unavailable";
+      return knowledge(reason);
     }
   } catch {
     return NextResponse.json({ error: "Invalid request." }, { status: 400 });

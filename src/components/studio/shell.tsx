@@ -17,7 +17,7 @@ const ChatContext = createContext<
   (question?: string, project?: string, research?: string) => void
 >(() => {});
 export const useAssistant = () => useContext(ChatContext);
-type ChatTurn = Turn & { sources?: Source[]; mode?: string };
+type ChatTurn = Turn & { sources?: Source[]; mode?: string; reason?: string };
 export function StudioShell({ children }: { children: React.ReactNode }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const bottom = useRef<HTMLDivElement>(null);
@@ -75,6 +75,7 @@ export function StudioShell({ children }: { children: React.ReactNode }) {
           content: data.answer,
           sources: data.sources,
           mode: data.mode,
+          reason: data.reason,
         },
       ];
       history.current = next;
@@ -247,7 +248,11 @@ export function StudioShell({ children }: { children: React.ReactNode }) {
                   {m.role === "user"
                     ? "YOU"
                     : m.mode === "knowledge"
-                      ? "PORTFOLIO KNOWLEDGE · NO MODEL CALL"
+                      ? m.reason === "rate_limited" || m.reason === "provider_quota"
+                        ? "PORTFOLIO KNOWLEDGE · AI LIMIT REACHED"
+                        : m.reason === "local_mode"
+                          ? "PORTFOLIO KNOWLEDGE · LOCAL MODE"
+                          : "PORTFOLIO KNOWLEDGE · AI UNAVAILABLE"
                       : "PORTFOLIO ASSISTANT"}
                 </span>
                 <p>{m.content}</p>
