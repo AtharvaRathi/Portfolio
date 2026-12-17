@@ -6,6 +6,7 @@ import { researchPapers } from "@/data/research";
 import { projects } from "@/data/editorial";
 
 export const maxDuration = 30;
+export const preferredRegion = ["bom1"];
 
 // A bounded per-instance guard; the provider's project quota remains the global limit.
 const requests = new Map<string, { count: number; until: number }>();
@@ -89,6 +90,11 @@ export async function POST(req: Request) {
           ? "provider_rejected"
           : error instanceof Error && (error.name === "TimeoutError" || error.name === "AbortError") ? "provider_timeout"
           : status && status >= 500 ? "provider_overloaded" : "provider_unavailable";
+      const cause = error instanceof Error ? error.cause : undefined;
+      const code = (cause as { code?: unknown } | undefined)?.code;
+      if (typeof code === "string" && /^(?:E[A-Z]+|UND_ERR_[A-Z_]+)$/.test(code))
+        return knowledge("provider_network");
+      if (!status && error instanceof TypeError) return knowledge("provider_transport");
       return knowledge(reason);
     }
   } catch {
