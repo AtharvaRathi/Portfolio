@@ -1,4 +1,3 @@
-import { GoogleGenerativeAI } from "@google/generative-ai";
 import type { AIProvider, AIResponse } from "./provider";
 
 export class GeminiProvider implements AIProvider {
@@ -6,22 +5,36 @@ export class GeminiProvider implements AIProvider {
     const apiKey = process.env.GEMINI_API_KEY?.trim();
     if (!apiKey) throw new Error("Gemini is not configured");
 
-    const client = new GoogleGenerativeAI(apiKey);
     const primary = process.env.GEMINI_MODEL?.trim() || "gemini-3.5-flash-lite";
     const models = Array.from(new Set([primary, "gemini-3.1-flash-lite"]));
     for (let index = 0; index < models.length; index++) {
       const name = models[index];
       try {
-        const model = client.getGenerativeModel({
-          model: name,
-          systemInstruction: systemPrompt,
-          generationConfig: { maxOutputTokens: 2048 },
-        });
-
-        const { response } = await model.generateContent(question, {
-          timeout: 9500,
-        });
-        const answer = response.text().trim();
+        const response = await fetch(
+          `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(name)}:generateContent`,
+          {
+            method: "POST",
+            headers: { "Content-Type": "application/json", "x-goog-api-key": apiKey },
+            signal: AbortSignal.timeout(9500),
+            cache: "no-store",
+            body: JSON.stringify({
+              systemInstruction: { parts: [{ text: systemPrompt }] },
+              contents: [{ role: "user", parts: [{ text: question }] }],
+              generationConfig: { maxOutputTokens: 2048 },
+            }),
+          },
+        );
+        if (!response.ok) {
+          throw Object.assign(new Error("Gemini request failed"), { status: response.status });
+        }
+        const result = await response.json() as {
+          candidates?: { content?: { parts?: { text?: string; thought?: boolean }[] } }[];
+        };
+        const answer = result.candidates?.[0]?.content?.parts
+          ?.filter((part) => !part.thought)
+          .map((part) => part.text ?? "")
+          .join("")
+          .trim();
         if (!answer) throw new Error("Gemini returned an empty response");
         return { answer, relatedSection: null };
       } catch (error) {
