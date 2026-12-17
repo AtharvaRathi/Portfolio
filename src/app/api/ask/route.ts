@@ -61,8 +61,8 @@ export async function POST(req: Request) {
     const entry = requests.get(key) || { count: 0, until: now + 60000 };
     entry.count++;
     if (requests.size < 1000 || requests.has(key)) requests.set(key, entry);
-    const knowledge = (reason: string) =>
-      NextResponse.json({ ...fallback, mode: "knowledge", reason });
+    const knowledge = (reason: string, upstreamStatus?: number) =>
+      NextResponse.json({ ...fallback, mode: "knowledge", reason, upstreamStatus });
     if (process.env.AI_PROVIDER?.trim().toLowerCase() === "local")
       return knowledge("local_mode");
     if (!process.env.GEMINI_API_KEY?.trim()) {
@@ -95,7 +95,7 @@ export async function POST(req: Request) {
       if (typeof code === "string" && /^(?:E[A-Z]+|UND_ERR_[A-Z_]+)$/.test(code))
         return knowledge("provider_network");
       if (!status && error instanceof TypeError) return knowledge("provider_transport");
-      return knowledge(reason);
+      return knowledge(reason, status);
     }
   } catch {
     return NextResponse.json({ error: "Invalid request." }, { status: 400 });
