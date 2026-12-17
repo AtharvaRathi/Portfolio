@@ -87,7 +87,7 @@ export async function POST(req: Request) {
       const reason = status === 429 ? "provider_quota"
         : status === 400 || status === 401 || status === 403 || status === 404
           ? "provider_rejected"
-          : "provider_unavailable";
+          : status && status >= 500 ? "provider_overloaded" : "provider_unavailable";
       return knowledge(reason);
     }
   } catch {

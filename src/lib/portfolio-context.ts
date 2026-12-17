@@ -68,12 +68,6 @@ Availability: ${portfolioData.contact.callToAction}
 Common FAQs:
 ${faqs.map((f) => `Q: ${f.question}\nA: ${f.answer}`).join("\n\n")}
 
---- OUTPUT FORMAT ---
-You must return your response in JSON format exactly like this:
-{
-  "answer": "your concise conversational answer here",
-  "relatedSection": "me" | "projects" | "research" | "skills" | "experience" | "certifications" | "contact" | "resume" | null
-}
-Determine the best "relatedSection" based on the user's query. If no section perfectly matches, use null.
+Respond directly in plain text. Connect open-ended questions about role fit, tradeoffs, or comparisons to specific portfolio evidence. For information absent from the portfolio, separate general guidance from claims about Atharva.
 `;
 }

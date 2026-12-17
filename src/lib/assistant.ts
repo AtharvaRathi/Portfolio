@@ -107,6 +107,16 @@ export function answerFromPortfolio(
       answer: portfolioData.resume.summary,
       sources: [{ label: "Download résumé", href: "/resume.pdf" }],
     };
+  if (/\b(ml|ai|machine learning)\b/.test(q) && /\b(job|role|fit|position|engineer(?:ing)?)\b/.test(q)) {
+    return {
+      answer: "For an applied ML engineering role, my portfolio shows experience connecting models to working systems. CryptaVision combines pose inference and CLIP embeddings with a live telemetry pipeline. My restricted-zone research compares temporal and static classifiers, and the Rockburst study evaluates federated learning under simulated packet loss. A job description would help identify which of those experiences relate most directly to the role.",
+      sources: [
+        { label: "CryptaVision", href: "/projects/cryptavision" },
+        { label: "Restricted-zone research", href: "/research/shift-aware-surveillance" },
+        { label: "Federated learning research", href: "/research/rockburst-federated-learning" },
+      ],
+    };
+  }
   if (/skill|stack|language/.test(q))
     return {
       answer:
