@@ -9,7 +9,8 @@ export class GeminiProvider implements AIProvider {
     const client = new GoogleGenerativeAI(apiKey);
     const primary = process.env.GEMINI_MODEL?.trim() || "gemini-3.5-flash-lite";
     const models = Array.from(new Set([primary, "gemini-3.1-flash-lite"]));
-    for (const [index, name] of models.entries()) {
+    for (let index = 0; index < models.length; index++) {
+      const name = models[index];
       try {
         const model = client.getGenerativeModel({
           model: name,
